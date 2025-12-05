@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
+    "@google/generative-ai": "^0.24.1",
     "@react-native-async-storage/async-storage": "^1.24.0",
     "@react-native-community/masked-view": "^0.1.11",
     "@react-native-community/slider": "^5.0.1",
@@ -20,7 +21,7 @@
     "@react-navigation/native": "^7.1.17",
     "@react-navigation/stack": "^7.4.8",
     "@supabase/supabase-js": "^2.57.2",
-    "@tensorflow/tfjs": "^4.17.0",
+    "@tensorflow/tfjs": "^4.22.0",
     "@tensorflow/tfjs-react-native": "^1.0.0",
     "@tensorflow/tfjs-tflite": "^0.0.1-alpha.10",
     "expo": "^54.0.22",
@@ -50,6 +51,7 @@
     "react-dom": "19.0.0",
     "react-i18next": "^15.7.3",
     "react-native": "^0.79.5",
+    "react-native-dotenv": "^3.4.11",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "~2.28.0",
     "react-native-localize": "^3.5.2",
@@ -60,7 +62,8 @@
     "react-native-tflite": "^0.0.2",
     "react-native-web": "~0.20.0",
     "react-native-webview": "13.13.5",
-    "react-native-worklets": "^0.5.2"
+    "react-native-worklets": "^0.5.2",
+    "tflite-react-native": "^0.0.5"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

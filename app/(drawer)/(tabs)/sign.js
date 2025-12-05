@@ -1,34 +1,23 @@
-import * as tf from "@tensorflow/tfjs";
-import "@tensorflow/tfjs-react-native";
-import { useEffect } from "react";
-import { Text } from "react-native";
+import React from "react";
+import { View, Text, ActivityIndicator } from "react-native";
+import useSignModel from "../../hooks/useSignModel"; // adjust if needed
 
-export default function Sign() {
-  useEffect(() => {
-    const loadModel = async () => {
-      try {
-        console.log("🧠 Initializing TensorFlow...");
-        await tf.ready();
-        console.log("✅ TensorFlow ready:", tf.getBackend());
+export default function SignScreen() {
+  const { model, labels } = useSignModel();
 
-        // ✅ Correct for layers-model
-        const MODEL_URL =
-          "https://raw.githubusercontent.com/SonuChouhan2004/learning-app/main/assets/model/model.json";
+  if (!model || labels.length === 0) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#007AFF" />
+        <Text>Loading model and labels...</Text>
+      </View>
+    );
+  }
 
-        const model = await tf.loadLayersModel(MODEL_URL);
-        console.log("✅ Model loaded successfully!");
-
-        // Run a dummy tensor to test model
-        const dummy = tf.zeros([1, 128, 128, 3]);
-        const output = model.predict(dummy);
-        console.log("✅ Model output shape:", output.shape);
-      } catch (err) {
-        console.error("❌ Error loading model or labels:", err);
-      }
-    };
-
-    loadModel();
-  }, []);
-
-  return <Text>Loading model...</Text>;
+  return (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Text>✅ Model and labels loaded successfully!</Text>
+      <Text>Classes: {labels.join(", ")}</Text>
+    </View>
+  );
 }

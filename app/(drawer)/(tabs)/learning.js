@@ -22,11 +22,25 @@ export default function Learning() {
 
   const renderItem = ({ item }) => (
     <TouchableOpacity
-      style={[styles.card, { backgroundColor: isDark ? "#333" : "#a5d6a7" }]}
-      onPress={() => router.push(`/categoryPlayer?category=${item.key}`)}
+      style={[
+        styles.card,
+        { backgroundColor: isDark ? "#333" : "#a5d6a7" }
+      ]}
+      onPress={() =>
+        router.push(`/categoryPlayer?category=${item.key}&label=${item.label}`)
+      }
     >
       <Image source={item.icon} style={styles.icon} />
-      <Text style={{ marginTop: 10, fontWeight: "bold", fontSize, color: isDark ? "#fff" : "#000" }}>
+
+      {/* ✅ This label now auto-translates */}
+      <Text
+        style={{
+          marginTop: 10,
+          fontWeight: "bold",
+          fontSize,
+          color: isDark ? "#fff" : "#000",
+        }}
+      >
         {t(item.label)}
       </Text>
     </TouchableOpacity>
@@ -37,12 +51,14 @@ export default function Learning() {
       <Text style={[styles.header, { color: isDark ? "#fff" : "#000", fontSize: fontSize + 4 }]}>
         {t("learningHeader")}
       </Text>
+
       <FlatList
         data={categories}
         renderItem={renderItem}
         keyExtractor={(item) => item.key}
         numColumns={2}
         contentContainerStyle={styles.grid}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );
@@ -52,6 +68,13 @@ const styles = StyleSheet.create({
   container: { flex: 1, paddingTop: 20 },
   header: { fontWeight: "bold", textAlign: "center", marginBottom: 20 },
   grid: { paddingHorizontal: 10 },
-  card: { flex: 1, margin: 10, borderRadius: 100, justifyContent: "center", alignItems: "center", aspectRatio: 1 },
+  card: {
+    flex: 1,
+    margin: 10,
+    borderRadius: 100,
+    justifyContent: "center",
+    alignItems: "center",
+    aspectRatio: 1,
+  },
   icon: { width: 60, height: 60, resizeMode: "contain" },
 });
